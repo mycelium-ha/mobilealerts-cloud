@@ -1,6 +1,9 @@
 # Test and tooling dependencies. pytest-homeassistant-custom-component pins
 # Home Assistant core (0.13.375 -> HA 2026.10.4), pytest, syrupy and coverage.
 pytest-homeassistant-custom-component==0.13.375
+# habluetooth: keep at the version in the bluetooth manifest of HA 2026.10.4. Newer releases
+# break the test harness (10.x removed `recover_adapter`).
+habluetooth==7.1.2
 pytest-cov==7.1.0
 pyyaml
 ruff==0.17.8
