@@ -22,7 +22,7 @@ Before touching code, read the HA release notes and the developer blog (develope
 
 ## 3. Test pin bump
 
-1. Fresh Python 3.14 environment, update `requirements_test.txt` (phcc version and the HA version in its comment), install.
+1. Fresh Python 3.14 environment, update `requirements_test.txt` (phcc version and the HA version in its comment), install. Set the `habluetooth` pin to the version in `homeassistant/components/bluetooth/manifest.json` of that HA release, then install again.
 2. `pytest -q -W default::DeprecationWarning -W default::PendingDeprecationWarning -rw` without the snapshot test, and read the warnings raised from `custom_components/mobilealerts_cloud` or about APIs it calls. Also grep the log for HA's "deprecated" / "will stop working" messages. Fix each one in this PR or list it with the HA version that removes it.
 3. Run the snapshot tests. Regenerate only if HA itself changed the output and review the `.ambr` diff line by line: expected are HA-side changes; unexpected are changed unique IDs, names, device classes or lost entities. Explain every kind of change in the PR.
 4. Run `/check-quality`, including the minimum-HA suite.
@@ -30,7 +30,7 @@ Before touching code, read the HA release notes and the developer blog (develope
 ## 4. Minimum HA raise (only when needed)
 
 1. Write a new ADR in `docs/DECISIONS.md` (context, decision, consequences; mark the old one "Superseded by ADR-00N"). Verify the needed API is absent in the old and present in the new release by reading the published wheels.
-2. Update together: `hacs.json` `homeassistant`, `requirements_test_min_ha.txt`, AGENTS.md section 1, README requirements, `CHANGELOG.md` under "Breaking changes".
+2. Update together: `hacs.json` `homeassistant`, `requirements_test_min_ha.txt` (including its `habluetooth` pin), AGENTS.md section 1, README requirements, `CHANGELOG.md` under "Breaking changes".
 3. Remove compatibility code for older releases (`grep -rn "AwesomeVersion\|MAJOR_VERSION\|hasattr(\|except ImportError" custom_components` is a start).
 4. Run the minimum-HA suite in its own environment; it must pass without deselecting more than the snapshot test.
 
