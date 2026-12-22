@@ -4,5 +4,8 @@
 # Dependabot skips this file (`exclude-paths` in .github/dependabot.yml); a bump here
 # would silently stop testing the minimum.
 pytest-homeassistant-custom-component==0.13.363
+# habluetooth: keep at the version in the bluetooth manifest of HA 2026.9.0. Newer releases
+# break the test harness (10.x removed `recover_adapter`).
+habluetooth==6.26.11
 pytest-cov==7.1.0
 pyyaml
